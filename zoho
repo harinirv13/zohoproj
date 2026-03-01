@@ -1,0 +1,4421 @@
+/*
+ * Author       : harini2410833_ssn
+ * Generated on : 01-Mar-2026 22:07:16
+ * Version      : 1.0
+ */
+ application "AI Based Credit Scoring"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "America/Los_Angeles"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form alternative_data_source
+		{
+			displayname = "Alternative Data Source"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			source_id
+			(
+    			type = autonumber
+				displayname = "Source Id"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			source_name
+			(
+    			type = text
+				displayname = "Source Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			data_type
+			(
+				type = picklist
+				displayname = "Data Type"
+				values = {"Online Behavior","Telecom Records","Rent Payments","Employment History","Education Records","Utility Payments"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			frequency
+			(
+				type = picklist
+				displayname = "Frequency"
+				values = {"Daily","Monthly","Weekly","One Time","Real Time"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			data_coverage
+			(
+				type = picklist
+				displayname = "Data Coverage"
+				values = {"National","Local","Regional"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			data_quality_score
+			(
+    			type = percentage
+				displayname = "Data Quality Score"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			last_updated
+			(
+    			type = datetime
+				displayname = "Last Updated"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			source_url
+			(
+    			type = url
+				displayname = "Source URL"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form borrower_alternative_data
+		{
+			displayname = "Borrower Alternative Data"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			borrower_id
+			(
+				type = list	
+				displayname = "Borrower Id"
+				values  = borrower_profile.ID
+    			displayformat = [borrower_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			source_id
+			(
+				type = list	
+				displayname = "Source Id"
+				values  = alternative_data_source.ID
+    			displayformat = [source_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			data_value
+			(
+    			type = textarea
+				displayname = "Data Value"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			verification_status
+			(
+				type = picklist
+				displayname = "Verification Status"
+				values = {"Verified","Unverified","Pending"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			data_timestamp
+			(
+    			type = datetime
+				displayname = "Data Timestamp"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			confidence_score
+			(
+    			type = percentage
+				displayname = "Confidence Score"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			processed_at
+			(
+    			type = datetime
+				displayname = "Processed At"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			data_category
+			(
+				type = picklist
+				displayname = "Data Category"
+				values = {"Behavioral","Employment","Financial","Identity"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form borrower_profile
+		{
+			displayname = "Borrower Profile"
+			success message = "Borrower Profile Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			borrower_id
+			(
+    			type = autonumber
+				displayname = "Borrower Id"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			full_name
+			(
+    			type = name
+				displayname = "Full Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			date_of_birth
+			(
+    			type = date
+				displayname = "Date Of Birth"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			gender
+			(
+				type = picklist
+				displayname = "Gender"
+				values = {"Male","Female","Other"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			contact_number
+			(
+    			type = phonenumber
+				displayname = "Contact Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			email
+			(
+    			type = email
+				displayname = "Email"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			residential_address
+			(
+    			type = address
+				displayname = "Residential Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+	     			 visibility = false
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+	     			 visibility = false
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+	     			 visibility = false
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+	     			 visibility = false
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "Latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "Longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			employment_status
+			(
+				type = picklist
+				displayname = "Employment Status"
+				values = {"Employed","Retired","Self Employed","Unemployed","Student"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			monthly_income
+			(
+				displayname = "Monthly Income"
+				type = USD
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			digital_footprint_score
+			(
+				type = number
+				displayname = "Digital Footprint Score"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form credit_scoring_model
+		{
+			displayname = "Credit Scoring Model"
+			success message = "Credit Scoring Model Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			model_id
+			(
+    			type = autonumber
+				displayname = "Model Id"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			model_name
+			(
+    			type = text
+				displayname = "Model Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			model_type
+			(
+				type = picklist
+				displayname = "Model Type"
+				values = {"ML-based","Hybrid","Rule-based"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			training_data_source
+			(
+    			type = text
+				displayname = "Training Data Source"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			performance_metric
+			(
+				type = picklist
+				displayname = "Performance Metric"
+				values = {"F1 Score","Precision","Recall","AUC"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			accuracy_score
+			(
+    			type = percentage
+				displayname = "Accuracy Score"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			last_trained
+			(
+    			type = datetime
+				displayname = "Last Trained"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			version
+			(
+    			type = text
+				displayname = "Version"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			status
+			(
+				type = picklist
+				displayname = "Status"
+				values = {"Under Review","Active","Inactive"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form dynamic_credit_limit
+		{
+			displayname = "Dynamic Credit Limit"
+			success message = "Dynamic Credit Limit Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			borrower_id
+			(
+				type = list	
+				displayname = "Borrower Id"
+				values  = borrower_profile.ID
+    			displayformat = [borrower_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			current_limit
+			(
+				displayname = "Current Limit"
+				type = USD
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			recommended_limit
+			(
+				displayname = "Recommended Limit"
+				type = USD
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			limit_adjustment_reason
+			(
+				type = picklist
+				displayname = "Limit Adjustment Reason"
+				values = {"Identity Verification","Behavioral Improvement","Transaction Volume Increase","Debt Reduction","Credit Utilization Change"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			effective_from
+			(
+    			type = date
+				displayname = "Effective From"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			effective_to
+			(
+    			type = date
+				displayname = "Effective To"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			last_updated
+			(
+    			type = datetime
+				displayname = "Last Updated"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			adjustment_source
+			(
+    			type = text
+				displayname = "Adjustment Source"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+			blueprint components
+			{
+				stages = {"Credit Limit Requested","Credit Limit Under Review","Credit Limit Rejected","Credit Limit Approved","Credit Limit Pending Additional Information","Credit Limit Effective","Credit Limit Expired","Credit Limit Adjusted","Credit Limit Suspended","Credit Limit Cancelled"}
+			}
+		}
+		form loan_eligibility_prediction
+		{
+			displayname = "Loan Eligibility Prediction"
+			success message = "Loan Eligibility Prediction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			prediction_id
+			(
+    			type = autonumber
+				displayname = "Prediction Id"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			borrower_id
+			(
+				type = list	
+				displayname = "Borrower Id"
+				values  = borrower_profile.ID
+    			displayformat = [borrower_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			loan_amount
+			(
+				displayname = "Loan Amount"
+				type = USD
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			eligibility_status
+			(
+				type = picklist
+				displayname = "Eligibility Status"
+				values = {"Conditional","Eligible","Not Eligible"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			predicted_approval_rate
+			(
+    			type = percentage
+				displayname = "Predicted Approval Rate"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			risk_adjusted_interest_rate
+			(
+				displayname = "Risk Adjusted Interest Rate"
+				type = USD
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prediction_timestamp
+			(
+    			type = datetime
+				displayname = "Prediction Timestamp"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			model_used
+			(
+    			type = text
+				displayname = "Model Used"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			confidence_level
+			(
+    			type = percentage
+				displayname = "Confidence Level"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form model_prediction_log
+		{
+			displayname = "Model Prediction Log"
+			success message = "Model Prediction Log Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			model_id
+			(
+				type = list	
+				displayname = "Model Id"
+				values  = credit_scoring_model.ID
+    			displayformat = [model_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prediction_id
+			(
+				type = list	
+				displayname = "Prediction Id"
+				values  = loan_eligibility_prediction.ID
+    			displayformat = [prediction_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			input_data_hash
+			(
+    			type = text
+				displayname = "Input Data Hash"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			output_risk_score
+			(
+				type = number
+				displayname = "Output Risk Score"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			prediction_duration
+			(
+				type = number
+				displayname = "Prediction Duration"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			execution_timestamp
+			(
+    			type = datetime
+				displayname = "Execution Timestamp"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			user_lookup
+			(
+    			type = text
+				displayname = "User"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			status
+			(
+				type = picklist
+				displayname = "Status"
+				values = {"Timeout","Success","Failure"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form credit_risk_profile
+		{
+			displayname = "Risk Profile"
+			success message = "Risk Profile Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			borrower_id
+			(
+				type = list	
+				displayname = "Borrower Id"
+				values  = borrower_profile.ID
+    			displayformat = [borrower_id]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			risk_score
+			(
+				type = number
+				displayname = "Risk Score"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			risk_category
+			(
+				type = picklist
+				displayname = "Risk Category"
+				values = {"High","Low","Medium","Very High"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			risk_factors
+			(
+				type = list	
+				displayname = "Risk Factors"
+				values = {"High Debt","High Utilization","Irregular Payments","Unverified Identity","Short Credit History","Low Income"}
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			profile_generated_at
+			(
+    			type = datetime
+				displayname = "Profile Generated At"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			model_version
+			(
+    			type = text
+				displayname = "Model Version"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			last_updated
+			(
+    			type = datetime
+				displayname = "Last Updated"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			risk_trend
+			(
+				type = picklist
+				displayname = "Risk Trend"
+				values = {"Declining","Stable","Improving"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+			blueprint components
+			{
+				stages = {"Risk Profile Created","Data Validation In Progress","Risk Assessment Pending","Data Validation Failed","Risk Assessment In Progress","Data Correction Required","Risk Assessment Completed","Risk Assessment Paused","Risk Category Assigned","Review and Approval Required","Review and Approval Rejected","Risk Profile Finalized","Risk Profile Under Review","Risk Profile Archived","Risk Profile Updated"}
+			}
+		}
+	}
+	reports
+	{
+		list borrower_alternative_data_Report
+		{
+			displayName = "Borrower Alternative Data Report"
+			show all rows from borrower_alternative_data    
+			(
+				borrower_id as "Borrower Id"
+				source_id as "Source Id"
+				data_value as "Data Value"
+				verification_status as "Verification Status"
+				data_timestamp as "Data Timestamp"
+				confidence_score as "Confidence Score"
+				(
+					display = total,average,min,max	
+				)
+				processed_at as "Processed At"
+				data_category as "Data Category"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (data_category == "Behavioral")
+				fields = [data_category]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (data_category == "Employment")
+				fields = [data_category]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (data_category == "Financial")
+				fields = [data_category]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		kanban borrower_alternative_data_by_data_category
+		{
+			displayName = "Board"
+			show all rows from borrower_alternative_data    
+			(
+				borrower_id as "Borrower Id"
+				source_id as "Source Id"
+				data_value as "Data Value"
+				verification_status as "Verification Status"
+				data_timestamp as "Data Timestamp"
+				confidence_score as "Confidence Score"
+				(
+					display = total,average,min,max	
+				)
+				processed_at as "Processed At"
+				data_category as "Data Category"
+			)
+			options
+			(
+	 			display field = data_category
+	 		)
+		}
+		list model_prediction_log_Report
+		{
+			displayName = "All Model Prediction Logs"
+			show all rows from model_prediction_log    
+			(
+				model_id as "Model Id"
+				prediction_id as "Prediction Id"
+				input_data_hash as "Input Data Hash"
+				output_risk_score as "Output Risk Score"
+				prediction_duration as "Prediction Duration"
+				execution_timestamp as "Execution Timestamp"
+				user_lookup as "User"
+				status as "Status"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (status == "Failure")
+				fields = [status]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (status == "Success")
+				fields = [status]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (status == "Timeout")
+				fields = [status]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		kanban model_prediction_log_by_status
+		{
+			displayName = "Statuses"
+			show all rows from model_prediction_log    
+			(
+				model_id as "Model Id"
+				prediction_id as "Prediction Id"
+				input_data_hash as "Input Data Hash"
+				output_risk_score as "Output Risk Score"
+				prediction_duration as "Prediction Duration"
+				execution_timestamp as "Execution Timestamp"
+				user_lookup as "User"
+				status as "Status"
+			)
+			options
+			(
+	 			display field = status
+	 		)
+		}
+		list dynamic_credit_limit_Report
+		{
+			displayName = "All Dynamic Credit Limits"
+			show all rows from dynamic_credit_limit    
+			(
+				borrower_id as "Borrower Id"
+				current_limit as "Current Limit"
+				(
+					display = total,average,min,max	
+				)
+				recommended_limit as "Recommended Limit"
+				(
+					display = total,average,min,max	
+				)
+				limit_adjustment_reason as "Limit Adjustment Reason"
+				effective_from as "Effective From"
+				effective_to as "Effective To"
+				last_updated as "Last Updated"
+				adjustment_source as "Adjustment Source"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (limit_adjustment_reason == "Behavioral Improvement")
+				fields = [limit_adjustment_reason]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (limit_adjustment_reason == "Credit Utilization Change")
+				fields = [limit_adjustment_reason]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (limit_adjustment_reason == "Transaction Volume Increase")
+				fields = [limit_adjustment_reason]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		kanban dynamic_credit_limit_by_limit_adjustment_reas
+		{
+			displayName = "Limit Adjustment Reasons"
+			show all rows from dynamic_credit_limit    
+			(
+				borrower_id as "Borrower Id"
+				current_limit as "Current Limit"
+				(
+					display = total,average,min,max	
+				)
+				recommended_limit as "Recommended Limit"
+				(
+					display = total,average,min,max	
+				)
+				limit_adjustment_reason as "Limit Adjustment Reason"
+				effective_from as "Effective From"
+				effective_to as "Effective To"
+				last_updated as "Last Updated"
+				adjustment_source as "Adjustment Source"
+			)
+			options
+			(
+	 			display field = limit_adjustment_reason
+	 		)
+		}
+		list credit_risk_profile_Report
+		{
+			displayName = "All Risk Profiles"
+			show all rows from credit_risk_profile    
+			(
+				borrower_id as "Borrower Id"
+				risk_score as "Risk Score"
+				risk_category as "Risk Category"
+				risk_factors as "Risk Factors"
+				profile_generated_at as "Profile Generated At"
+				model_version as "Model Version"
+				last_updated as "Last Updated"
+				risk_trend as "Risk Trend"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (risk_category == "High")
+				fields = [risk_category]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (risk_category == "Very High")
+				fields = [risk_category]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+			)
+		}
+		kanban credit_risk_profile_by_risk_category
+		{
+			displayName = "Risk Categories"
+			show all rows from credit_risk_profile    
+			(
+				borrower_id as "Borrower Id"
+				risk_score as "Risk Score"
+				risk_category as "Risk Category"
+				risk_factors as "Risk Factors"
+				profile_generated_at as "Profile Generated At"
+				model_version as "Model Version"
+				last_updated as "Last Updated"
+				risk_trend as "Risk Trend"
+			)
+			options
+			(
+	 			display field = risk_category
+	 		)
+		}
+		list loan_eligibility_prediction_Report
+		{
+			displayName = "All Loan Eligibility Predictions"
+			show all rows from loan_eligibility_prediction    
+			(
+				prediction_id as "Prediction Id"
+				borrower_id as "Borrower Id"
+				loan_amount as "Loan Amount"
+				(
+					display = total,average,min,max	
+				)
+				eligibility_status as "Eligibility Status"
+				predicted_approval_rate as "Predicted Approval Rate"
+				(
+					display = total,average,min,max	
+				)
+				risk_adjusted_interest_rate as "Risk Adjusted Interest Rate"
+				(
+					display = total,average,min,max	
+				)
+				prediction_timestamp as "Prediction Timestamp"
+				model_used as "Model Used"
+				confidence_level as "Confidence Level"
+				(
+					display = total,average,min,max	
+				)
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (eligibility_status == "Conditional")
+				fields = [eligibility_status]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (eligibility_status == "Eligible")
+				fields = [eligibility_status]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (eligibility_status == "Not Eligible")
+				fields = [eligibility_status]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		kanban loan_eligibility_predic_by_eligibility_status
+		{
+			displayName = "Eligibility Statuses"
+			show all rows from loan_eligibility_prediction    
+			(
+				prediction_id as "Prediction Id"
+				borrower_id as "Borrower Id"
+				loan_amount as "Loan Amount"
+				(
+					display = total,average,min,max	
+				)
+				eligibility_status as "Eligibility Status"
+				predicted_approval_rate as "Predicted Approval Rate"
+				(
+					display = total,average,min,max	
+				)
+				risk_adjusted_interest_rate as "Risk Adjusted Interest Rate"
+				(
+					display = total,average,min,max	
+				)
+				prediction_timestamp as "Prediction Timestamp"
+				model_used as "Model Used"
+				confidence_level as "Confidence Level"
+				(
+					display = total,average,min,max	
+				)
+			)
+			options
+			(
+	 			display field = eligibility_status
+	 		)
+		}
+		list borrower_profile_Report
+		{
+			displayName = "All Borrower Profiles"
+			show all rows from borrower_profile    
+			(
+				borrower_id as "Borrower Id"
+				full_name  as "Full Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				date_of_birth as "Date Of Birth"
+				gender as "Gender"
+				contact_number as "Contact Number"
+				email as "Email"
+				residential_address  as "Residential Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				employment_status as "Employment Status"
+				monthly_income as "Monthly Income"
+				(
+					display = total,average,min,max	
+				)
+				digital_footprint_score as "Digital Footprint Score"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (employment_status == "Retired")
+				fields = [employment_status]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (employment_status == "Self Employed")
+				fields = [employment_status]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (employment_status == "Unemployed")
+				fields = [employment_status]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		kanban borrower_profile_by_employment_status
+		{
+			displayName = "Employment Statuses"
+			show all rows from borrower_profile    
+			(
+				borrower_id as "Borrower Id"
+				full_name  as "Full Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				date_of_birth as "Date Of Birth"
+				gender as "Gender"
+				contact_number as "Contact Number"
+				email as "Email"
+				residential_address  as "Residential Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				employment_status as "Employment Status"
+				monthly_income as "Monthly Income"
+				(
+					display = total,average,min,max	
+				)
+				digital_footprint_score as "Digital Footprint Score"
+			)
+			options
+			(
+	 			display field = employment_status
+	 		)
+		}
+		list credit_scoring_model_Report
+		{
+			displayName = "All Credit Scoring Models"
+			show all rows from credit_scoring_model    
+			(
+				model_id as "Model Id"
+				model_name as "Model Name"
+				model_type as "Model Type"
+				training_data_source as "Training Data Source"
+				performance_metric as "Performance Metric"
+				accuracy_score as "Accuracy Score"
+				(
+					display = total,average,min,max	
+				)
+				last_trained as "Last Trained"
+				version as "Version"
+				status as "Status"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (performance_metric == "AUC")
+				fields = [performance_metric]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (performance_metric == "F1 Score")
+				fields = [performance_metric]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (performance_metric == "Precision")
+				fields = [performance_metric]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		kanban credit_scoring_model_by_performance_metric
+		{
+			displayName = "Credit Scoring Models Board"
+			show all rows from credit_scoring_model    
+			(
+				model_id as "Model Id"
+				model_name as "Model Name"
+				model_type as "Model Type"
+				training_data_source as "Training Data Source"
+				performance_metric as "Performance Metric"
+				accuracy_score as "Accuracy Score"
+				(
+					display = total,average,min,max	
+				)
+				last_trained as "Last Trained"
+				version as "Version"
+				status as "Status"
+			)
+			options
+			(
+	 			display field = performance_metric
+	 		)
+		}
+		list alternative_data_source_Report
+		{
+			displayName = "Alternative Data Source Report"
+			show all rows from alternative_data_source    
+			(
+				source_id as "Source Id"
+				source_name as "Source Name"
+				data_type as "Data Type"
+				frequency as "Frequency"
+				data_coverage as "Data Coverage"
+				data_quality_score as "Data Quality Score"
+				(
+					display = total,average,min,max	
+				)
+				last_updated as "Last Updated"
+				source_url as "Source URL"
+			)
+			conditional formatting
+			(
+				"New Formatting1"
+				{
+				condition = (frequency == "Daily")
+				fields = [frequency]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting2"
+				{
+				condition = (frequency == "Monthly")
+				fields = [frequency]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting3"
+				{
+				condition = (frequency == "One Time")
+				fields = [frequency]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+				"New Formatting4"
+				{
+				condition = (frequency == "Weekly")
+				fields = [frequency]
+				format = "color:#ffffff;background-color:#3598db;"
+				}
+			)
+		}
+		kanban alternative_data_source_by_data_type
+		{
+			displayName = "Board"
+			show all rows from alternative_data_source    
+			(
+				source_id as "Source Id"
+				source_name as "Source Name"
+				data_type as "Data Type"
+				frequency as "Frequency"
+				data_coverage as "Data Coverage"
+				data_quality_score as "Data Quality Score"
+				(
+					display = total,average,min,max	
+				)
+				last_updated as "Last Updated"
+				source_url as "Source URL"
+			)
+			options
+			(
+	 			display field = data_type
+	 		)
+		}
+	}
+	pages
+	{
+		page DashBoard
+		{
+			displayname = "Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#F97164'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '64%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginTop = '8px'\n\tcolor = '#FFFFFF'\n\tsize = '24px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.borrower_alternative_data.confidence_score.avg'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '8px' \n\tmarginTop = '0px'\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Average Confidence Score'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '36%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#C75A50'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'sport-basketball-13'\n\tsize = '22px'\n\tcornerRadius = '10px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='24%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#EEA131'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '65%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#FFFFFF'\n\tsize = '24px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.dynamic_credit_limit.current_limit.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Total Current Limits'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '35%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '10px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#BE8127'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'shopping-tag-sale'\n\tsize = '22px'\n\tcornerRadius = '10px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#00CFA9'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '65%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#FFFFFF'\n\tsize = '24px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.dynamic_credit_limit.recommended_limit.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Total Limits'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '35%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '10px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#0BA385'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'business-percentage-39'\n\tsize = '22px'\n\tcornerRadius = '10px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='26%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#3E99DE'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '65%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#FFFFFF'\n\tsize = '24px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.loan_eligibility_prediction.loan_amount.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#FFFFFF'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Total Loan Amounts'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '35%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '10px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#0E78C9'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'business-money-coins'\n\tsize = '22px'\n\tcornerRadius = '10px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Grouped_Panel 1'\n \n\t\n\ttitle = 'Verification Statuses'\n\t\n\t\ttitleSize = '15px'\n            boldTitle = 'true'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '25%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#F97164'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'users-2-a-check'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\tpaddingLeft = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tcolor = '#C75A50'\n\tsize = '28px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'verification_status == &quot;Verified&quot;'\n\t  value = 'thisapp.borrower_alternative_data.verification_status.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tcolor = '#595959'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Verified'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '25%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#EEA131'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-2-grid-50'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\tpaddingLeft = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tcolor = '#BE8127'\n\tsize = '28px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'verification_status == &quot;Unverified&quot;'\n\t  value = 'thisapp.borrower_alternative_data.verification_status.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tmarginTop = '0px'\n\tcolor = '#595959'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Unverified'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '25%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#00CFA9'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-2-hourglass'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\tpaddingLeft = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tcolor = '#0BA385'\n\tsize = '28px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'verification_status == &quot;Pending&quot;'\n\t  value = 'thisapp.borrower_alternative_data.verification_status.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tmarginTop = '0px'\n\tcolor = '#595959'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Pending'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpadding = '20px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '25%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#3E99DE'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-1-database'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\tpaddingLeft = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tcolor = '#0E78C9'\n\tsize = '28px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.borrower_alternative_data.verification_status.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tmarginTop = '0px'\n\tcolor = '#595959'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Total'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='24%'\n   \t>\n\t<panel elementName='Panel_Button 1'\n \n\t\n\ttitle = 'Quick Links'\n\t\n\t\ttitleSize = '15px'\n            boldTitle = 'true'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#CB6711'\n\n\t\twidth = '2%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '10px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n    action = 'OpenForm'\n\t\tcomponentLinkName = 'borrower_alternative_data'\n\t\ttarget = 'new-window'\n\t\twidth = '98%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '6px' \n\n\tcolor = '#3F3F3F'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-2-square-add-08'\n\tsize = '14px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\n>\n\t<text \n\n\tcolor = '#595959'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Add New Borrower Alternative Data'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='27%'\n   \t>\n\t<panel elementName='Panel_Button 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#CB6711'\n\n\t\twidth = '2%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '10px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n    action = 'OpenForm'\n\t\tcomponentLinkName = 'model_prediction_log'\n\t\ttarget = 'new-window'\n\t\twidth = '98%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '6px' \n\n\tcolor = '#3F3F3F'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-2-square-add-08'\n\tsize = '14px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\n>\n\t<text \n\n\tcolor = '#3F3F3F'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Add New Model Prediction Log'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel_Button 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#CB6711'\n\n\t\twidth = '2%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '10px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n    action = 'OpenForm'\n\t\tcomponentLinkName = 'dynamic_credit_limit'\n\t\ttarget = 'new-window'\n\t\twidth = '98%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '6px' \n\n\tcolor = '#3F3F3F'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-2-square-add-08'\n\tsize = '14px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\n>\n\t<text \n\n\tcolor = '#3F3F3F'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Add New Dynamic Credit Limit'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='24%'\n   \t>\n\t<panel elementName='Panel_Button 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#CB6711'\n\n\t\twidth = '2%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '10px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n    action = 'OpenForm'\n\t\tcomponentLinkName = 'credit_risk_profile'\n\t\ttarget = 'new-window'\n\t\twidth = '98%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '6px' \n\n\tcolor = '#3F3F3F'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'ui-2-square-add-08'\n\tsize = '14px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\n>\n\t<text \n\n\tcolor = '#3F3F3F'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Add New Risk Profile'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\t\n\ttitle = 'Confidence Level by Predicted Approval Rate'\n\t\n\t\ttitleSize = '16px'\n\ttype = 'Scatter'\n\txtitle = 'Confidence Level'\n\tytitle = 'Predicted Approval Rate'\n\tbgColor = 'rgb(255, 255, 255)'\n\ttheme = '#f37d16'\n\tlegendPos = 'none'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'loan_eligibility_prediction'\n\txfield = 'confidence_level'\n\tyfields = 'value:predicted_approval_rate'\n\t\tDelugeCriteria = 'confidence_level is not null'\n/>\n\n</column><column\n   \t\t width='50%'\n   \t>\n\t<chart \n\telementName='Chart 2'\n\n\t\n\ttitle = 'Prediction Duration by Output Risk Score'\n\t\n\t\ttitleSize = '16px'\n\ttype = 'Scatter'\n\txtitle = 'Prediction Duration'\n\tytitle = 'Output Risk Score'\n\tbgColor = 'rgb(255, 255, 255)'\n\ttheme = 'theme1'\n\tlegendPos = 'none'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'model_prediction_log'\n\txfield = 'prediction_duration'\n\tyfields = 'value:output_risk_score'\n\t\tDelugeCriteria = 'prediction_duration is not null'\n/>\n\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'borrower_alternative_data_Report'\n\t\n\t\tiszreport = 'false'\n\t\t\t\t\tzc_AddRec = 'false'\n\t\t\t\t\tzc_EditRec = 'false'\n\t\t\t\t\tzc_Print = 'false'\n\t\t\t\t\tzc_Export = 'false'\n\t\t\t\t\tzc_DelRec = 'false'\n\t\t\t\t\tzc_DuplRec = 'false'\n\t\t\t\t\tzc_Search = 'false'\n\t\t\t\t\tzc_EditBulkRec = 'false'\n\t\t\t\t\tzc_BulkDelete = 'false'\n\t\t\t\t\tzc_BulkDuplicate = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+		workflow
+		{
+
+
+
+
+		blueprint
+		{
+    			dynamic_credit_limit_adjustment_process as "Dynamic Credit Limit Adjustment Process"
+    			{
+        			type = Blueprint
+        			form = dynamic_credit_limit
+        			start
+        			{
+            			start stage = "Credit Limit Requested"
+        			}
+        			stages
+        			{
+           			"Credit Limit Requested"
+           			{
+           			}
+           			"Credit Limit Under Review"
+           			{
+           			}
+           			"Credit Limit Rejected"
+           			{
+           			}
+           			"Credit Limit Approved"
+           			{
+           			}
+           			"Credit Limit Pending Additional Information"
+           			{
+           			}
+           			"Credit Limit Effective"
+           			{
+           			}
+           			"Credit Limit Expired"
+           			{
+           			}
+           			"Credit Limit Adjusted"
+           			{
+           			}
+           			"Credit Limit Suspended"
+           			{
+           			}
+           			"Credit Limit Cancelled"
+           			{
+           			}
+        			}
+        			transitions
+        			{
+    				activate_limit as "Activate New Credit Limit"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Approved"
+         				to stage = "Credit Limit Effective"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				approve_adjustment as "Approve Credit Limit Adjustment"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Under Review"
+         				to stage = "Credit Limit Approved"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				cancel_limit as "Permanently Cancel Credit Limit"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Suspended"
+         				to stage = "Credit Limit Cancelled"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				expire_limit as "Mark Limit as Expired Based on Effective To Date"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Effective"
+         				to stage = "Credit Limit Expired"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				initiate_new_adjustment as "Initiate New Adjustment"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Effective"
+         				to stage = "Credit Limit Adjusted"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_adjustment as "Reject Credit Limit Adjustment"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Requested"
+         				to stage = "Credit Limit Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_incomplete as "Reject Due to Incomplete Information"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Pending Additional Information"
+         				to stage = "Credit Limit Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				request_additional_info as "Request Additional Documentation"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Under Review"
+         				to stage = "Credit Limit Pending Additional Information"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				resume_review as "Resume Review After Submission"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Pending Additional Information"
+         				to stage = "Credit Limit Under Review"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				resume_suspended_limit as "Resume Credit Limit After Risk Mitigation"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Suspended"
+         				to stage = "Credit Limit Effective"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				revoke_approval as "Revoke Approval"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Approved"
+         				to stage = "Credit Limit Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				start_review as "Initiate Review Process"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Requested"
+         				to stage = "Credit Limit Under Review"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				suspend_limit as "Suspend Credit Limit Due to Risk"
+    				{
+         				type = normal
+         				from stage = "Credit Limit Effective"
+         				to stage = "Credit Limit Suspended"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+        			}
+    			}
+    			borrower_risk_assessment_workflow as "Borrower Risk Assessment Workflow"
+    			{
+        			type = Blueprint
+        			form = credit_risk_profile
+        			start
+        			{
+            			start stage = "Risk Profile Created"
+        			}
+        			stages
+        			{
+           			"Risk Profile Created"
+           			{
+           			}
+           			"Data Validation In Progress"
+           			{
+           			}
+           			"Risk Assessment Pending"
+           			{
+           			}
+           			"Data Validation Failed"
+           			{
+           			}
+           			"Risk Assessment In Progress"
+           			{
+           			}
+           			"Data Correction Required"
+           			{
+           			}
+           			"Risk Assessment Completed"
+           			{
+           			}
+           			"Risk Assessment Paused"
+           			{
+           			}
+           			"Risk Category Assigned"
+           			{
+           			}
+           			"Review and Approval Required"
+           			{
+           			}
+           			"Review and Approval Rejected"
+           			{
+           			}
+           			"Risk Profile Finalized"
+           			{
+           			}
+           			"Risk Profile Under Review"
+           			{
+           			}
+           			"Risk Profile Archived"
+           			{
+           			}
+           			"Risk Profile Updated"
+           			{
+           			}
+        			}
+        			transitions
+        			{
+    				approve_profile as "Approve Risk Profile"
+    				{
+         				type = normal
+         				from stage = "Review and Approval Required"
+         				to stage = "Risk Category Assigned"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				archive_profile as "Archive Finalized Profile"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Finalized"
+         				to stage = "Risk Profile Archived"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				assign_risk_category as "Assign Risk Category Based on Score"
+    				{
+         				type = normal
+         				from stage = "Risk Assessment Completed"
+         				to stage = "Risk Category Assigned"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				complete_paused_assessment as "Complete Assessment with Paused Status"
+    				{
+         				type = normal
+         				from stage = "Risk Assessment Paused"
+         				to stage = "Risk Assessment Completed"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				complete_review as "Complete Review and Assign Category"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Under Review"
+         				to stage = "Risk Category Assigned"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				complete_validation as "Complete Data Validation"
+    				{
+         				type = normal
+         				from stage = "Data Validation In Progress"
+         				to stage = "Risk Assessment In Progress"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				finalize_assessment as "Finalize Risk Model Execution"
+    				{
+         				type = normal
+         				from stage = "Risk Assessment In Progress"
+         				to stage = "Risk Assessment Completed"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				finalize_profile as "Finalize Risk Profile"
+    				{
+         				type = normal
+         				from stage = "Risk Category Assigned"
+         				to stage = "Risk Profile Finalized"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				finalize_updated_profile as "Finalize Updated Profile"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Updated"
+         				to stage = "Risk Profile Finalized"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				forward_for_review as "Forward for Higher-Level Review"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Under Review"
+         				to stage = "Review and Approval Required"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				mark_correction_complete as "Mark Correction as Complete"
+    				{
+         				type = normal
+         				from stage = "Data Correction Required"
+         				to stage = "Risk Assessment Pending"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				mark_validation_failed as "Mark Data as Invalid"
+    				{
+         				type = normal
+         				from stage = "Data Validation In Progress"
+         				to stage = "Data Validation Failed"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				override_rejection as "Override Rejection and Assign Category"
+    				{
+         				type = normal
+         				from stage = "Review and Approval Rejected"
+         				to stage = "Risk Category Assigned"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				pause_assessment as "Pause Assessment for Review"
+    				{
+         				type = normal
+         				from stage = "Risk Assessment In Progress"
+         				to stage = "Risk Assessment Paused"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				proceed_without_validation as "Proceed Without Validation (Override)"
+    				{
+         				type = normal
+         				from stage = "Data Validation Failed"
+         				to stage = "Risk Assessment Pending"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reassess_with_feedback as "Re-run Risk Model with Feedback"
+    				{
+         				type = normal
+         				from stage = "Review and Approval Rejected"
+         				to stage = "Risk Assessment In Progress"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reassess_with_update as "Reassess Risk with Updated Data"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Updated"
+         				to stage = "Risk Assessment In Progress"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reassign_for_review as "Reassign for Secondary Review"
+    				{
+         				type = normal
+         				from stage = "Risk Category Assigned"
+         				to stage = "Risk Profile Under Review"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_profile as "Reject and Request Reassessment"
+    				{
+         				type = normal
+         				from stage = "Review and Approval Required"
+         				to stage = "Review and Approval Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				request_correction as "Request Data Correction"
+    				{
+         				type = normal
+         				from stage = "Data Validation Failed"
+         				to stage = "Data Correction Required"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				resume_assessment as "Resume Risk Assessment"
+    				{
+         				type = normal
+         				from stage = "Risk Assessment Paused"
+         				to stage = "Risk Assessment In Progress"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				revalidate_data as "Revalidate Corrected Data"
+    				{
+         				type = normal
+         				from stage = "Data Correction Required"
+         				to stage = "Data Validation In Progress"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				skip_validation as "Skip Validation and Proceed"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Created"
+         				to stage = "Risk Assessment Pending"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				start_data_validation as "Start Data Validation"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Created"
+         				to stage = "Data Validation In Progress"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				submit_for_review as "Submit for Manual Review"
+    				{
+         				type = normal
+         				from stage = "Risk Assessment Completed"
+         				to stage = "Review and Approval Required"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				update_profile as "Update Profile with New Data"
+    				{
+         				type = normal
+         				from stage = "Risk Profile Finalized"
+         				to stage = "Risk Profile Updated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+        			}
+    			}
+		}
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Model Operations Engineer"
+			{
+				name = "Model Operations Engineer"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Monitor and maintain credit scoring models \n"
+				ModulePermissions
+				{
+					model_prediction_log
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							model_prediction_log_by_status={"View","Edit","Delete"}
+							model_prediction_log_Report={"View","Edit","Delete"}
+						}
+					}
+					credit_scoring_model
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							credit_scoring_model_by_performance_metric={"View","Edit","Delete"}
+							credit_scoring_model_Report={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"Loan Underwriter"
+			{
+				name = "Loan Underwriter"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Review loan eligibility predictions and risk-adjusted interest rates \n"
+				ModulePermissions
+				{
+					credit_risk_profile
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							credit_risk_profile_Report={"View"}
+							credit_risk_profile_by_risk_category={"View"}
+						}
+					}
+					loan_eligibility_prediction
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							loan_eligibility_predic_by_eligibility_status={"View","Edit"}
+							loan_eligibility_prediction_Report={"View","Edit"}
+						}
+					}
+					dynamic_credit_limit
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							dynamic_credit_limit_Report={"View"}
+							dynamic_credit_limit_by_limit_adjustment_reas={"View"}
+						}
+					}
+				}
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Credit Risk Analyst"
+			{
+				name = "Credit Risk Analyst"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Analyze borrower risk profiles and risk scores \n"
+				ModulePermissions
+				{
+					credit_risk_profile
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							credit_risk_profile_Report={"View","Edit","Delete"}
+							credit_risk_profile_by_risk_category={"View","Edit","Delete"}
+						}
+					}
+					loan_eligibility_prediction
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							loan_eligibility_predic_by_eligibility_status={"View"}
+							loan_eligibility_prediction_Report={"View"}
+						}
+					}
+					model_prediction_log
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							model_prediction_log_by_status={"View"}
+							model_prediction_log_Report={"View"}
+						}
+					}
+				}
+			}
+			"Data Integration Specialist"
+			{
+				name = "Data Integration Specialist"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Onboard and manage alternative data sources \n"
+				ModulePermissions
+				{
+					alternative_data_source
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							alternative_data_source_by_data_type={"View","Edit","Delete"}
+							alternative_data_source_Report={"View","Edit","Delete"}
+						}
+					}
+					borrower_alternative_data
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							borrower_alternative_data_Report={"View","Edit","Delete"}
+							borrower_alternative_data_by_data_category={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			"Alternative Data Provider"
+			{
+				name = "Alternative Data Provider"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Supply verified alternative data such as utility or telecom records \n"
+				ModulePermissions
+				{
+					alternative_data_source
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							alternative_data_source_by_data_type={"View","Edit","Delete"}
+							alternative_data_source_Report={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"Borrower"
+			{
+				name = "Borrower"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Submit personal and financial information for credit assessment \n"
+				ModulePermissions
+				{
+					borrower_profile
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							borrower_profile_Report={"View","Edit"}
+							borrower_profile_by_employment_status={"View","Edit"}
+						}
+					}
+					dynamic_credit_limit
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							dynamic_credit_limit_Report={"View"}
+							dynamic_credit_limit_by_limit_adjustment_reas={"View"}
+						}
+					}
+					borrower_alternative_data
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							borrower_alternative_data_Report={"View","Edit"}
+							borrower_alternative_data_by_data_category={"View","Edit"}
+						}
+					}
+				}
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form alternative_data_source
+			{
+				label placement = left
+			}
+			form borrower_alternative_data
+			{
+				label placement = left
+			}
+			form borrower_profile
+			{
+				label placement = left
+			}
+			form credit_scoring_model
+			{
+				label placement = left
+			}
+			form dynamic_credit_limit
+			{
+				label placement = left
+			}
+			form loan_eligibility_prediction
+			{
+				label placement = left
+			}
+			form model_prediction_log
+			{
+				label placement = left
+			}
+			form credit_risk_profile
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report borrower_alternative_data_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								borrower_id as "Borrower Id"
+								source_id as "Source Id"
+								data_value as "Data Value"
+								verification_status as "Verification Status"
+								data_timestamp as "Data Timestamp"
+								confidence_score as "Confidence Score"
+								processed_at as "Processed At"
+								data_category as "Data Category"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								borrower_id as "Borrower Id"
+								source_id as "Source Id"
+								data_value as "Data Value"
+								verification_status as "Verification Status"
+								data_timestamp as "Data Timestamp"
+								confidence_score as "Confidence Score"
+								processed_at as "Processed At"
+								data_category as "Data Category"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Borrower Id"
+		     				related field = borrower_id
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+						datablock3
+						(
+							layout type = -2
+		     				title = "Source Id"
+		     				related field = source_id
+							fields
+							(
+								source_id as "Source Id"
+								source_name as "Source Name"
+								data_type as "Data Type"
+								frequency as "Frequency"
+								data_coverage as "Data Coverage"
+								data_quality_score as "Data Quality Score"
+								last_updated as "Last Updated"
+								source_url as "Source URL"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report borrower_alternative_data_by_data_category
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								borrower_id as "Borrower Id"
+								source_id as "Source Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								borrower_id as "Borrower Id"
+								source_id as "Source Id"
+								data_value as "Data Value"
+								verification_status as "Verification Status"
+								data_timestamp as "Data Timestamp"
+								confidence_score as "Confidence Score"
+								processed_at as "Processed At"
+								data_category as "Data Category"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report model_prediction_log_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								model_id as "Model Id"
+								prediction_id as "Prediction Id"
+								input_data_hash as "Input Data Hash"
+								output_risk_score as "Output Risk Score"
+								prediction_duration as "Prediction Duration"
+								execution_timestamp as "Execution Timestamp"
+								user_lookup as "User"
+								status as "Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								model_id as "Model Id"
+								prediction_id as "Prediction Id"
+								input_data_hash as "Input Data Hash"
+								output_risk_score as "Output Risk Score"
+								prediction_duration as "Prediction Duration"
+								execution_timestamp as "Execution Timestamp"
+								user_lookup as "User"
+								status as "Status"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Prediction Id"
+		     				related field = prediction_id
+							fields
+							(
+								prediction_id as "Prediction Id"
+								borrower_id as "Borrower Id"
+								loan_amount as "Loan Amount"
+								eligibility_status as "Eligibility Status"
+								predicted_approval_rate as "Predicted Approval Rate"
+								risk_adjusted_interest_rate as "Risk Adjusted Interest Rate"
+								prediction_timestamp as "Prediction Timestamp"
+								model_used as "Model Used"
+								confidence_level as "Confidence Level"
+							)
+						)
+						datablock3
+						(
+							layout type = -2
+		     				title = "Model Id"
+		     				related field = model_id
+							fields
+							(
+								model_id as "Model Id"
+								model_name as "Model Name"
+								model_type as "Model Type"
+								training_data_source as "Training Data Source"
+								performance_metric as "Performance Metric"
+								accuracy_score as "Accuracy Score"
+								last_trained as "Last Trained"
+								version as "Version"
+								status as "Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report model_prediction_log_by_status
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								input_data_hash as "Input Data Hash"
+								user_lookup as "User"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								model_id as "Model Id"
+								prediction_id as "Prediction Id"
+								input_data_hash as "Input Data Hash"
+								output_risk_score as "Output Risk Score"
+								prediction_duration as "Prediction Duration"
+								execution_timestamp as "Execution Timestamp"
+								user_lookup as "User"
+								status as "Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report dynamic_credit_limit_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								borrower_id as "Borrower Id"
+								current_limit as "Current Limit"
+								recommended_limit as "Recommended Limit"
+								limit_adjustment_reason as "Limit Adjustment Reason"
+								effective_from as "Effective From"
+								effective_to as "Effective To"
+								last_updated as "Last Updated"
+								adjustment_source as "Adjustment Source"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								borrower_id as "Borrower Id"
+								current_limit as "Current Limit"
+								recommended_limit as "Recommended Limit"
+								limit_adjustment_reason as "Limit Adjustment Reason"
+								effective_from as "Effective From"
+								effective_to as "Effective To"
+								last_updated as "Last Updated"
+								adjustment_source as "Adjustment Source"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Borrower Id"
+		     				related field = borrower_id
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report dynamic_credit_limit_by_limit_adjustment_reas
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								adjustment_source as "Adjustment Source"
+								borrower_id as "Borrower Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								borrower_id as "Borrower Id"
+								current_limit as "Current Limit"
+								recommended_limit as "Recommended Limit"
+								limit_adjustment_reason as "Limit Adjustment Reason"
+								effective_from as "Effective From"
+								effective_to as "Effective To"
+								last_updated as "Last Updated"
+								adjustment_source as "Adjustment Source"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report credit_risk_profile_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								borrower_id as "Borrower Id"
+								risk_score as "Risk Score"
+								risk_category as "Risk Category"
+								risk_factors as "Risk Factors"
+								profile_generated_at as "Profile Generated At"
+								model_version as "Model Version"
+								last_updated as "Last Updated"
+								risk_trend as "Risk Trend"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								borrower_id as "Borrower Id"
+								risk_score as "Risk Score"
+								risk_category as "Risk Category"
+								risk_factors as "Risk Factors"
+								profile_generated_at as "Profile Generated At"
+								model_version as "Model Version"
+								last_updated as "Last Updated"
+								risk_trend as "Risk Trend"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Borrower Id"
+		     				related field = borrower_id
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report credit_risk_profile_by_risk_category
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								model_version as "Model Version"
+								borrower_id as "Borrower Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								borrower_id as "Borrower Id"
+								risk_score as "Risk Score"
+								risk_category as "Risk Category"
+								risk_factors as "Risk Factors"
+								profile_generated_at as "Profile Generated At"
+								model_version as "Model Version"
+								last_updated as "Last Updated"
+								risk_trend as "Risk Trend"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report loan_eligibility_prediction_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								prediction_id as "Prediction Id"
+								borrower_id as "Borrower Id"
+								loan_amount as "Loan Amount"
+								eligibility_status as "Eligibility Status"
+								predicted_approval_rate as "Predicted Approval Rate"
+								risk_adjusted_interest_rate as "Risk Adjusted Interest Rate"
+								prediction_timestamp as "Prediction Timestamp"
+								model_used as "Model Used"
+								confidence_level as "Confidence Level"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								prediction_id as "Prediction Id"
+								borrower_id as "Borrower Id"
+								loan_amount as "Loan Amount"
+								eligibility_status as "Eligibility Status"
+								predicted_approval_rate as "Predicted Approval Rate"
+								risk_adjusted_interest_rate as "Risk Adjusted Interest Rate"
+								prediction_timestamp as "Prediction Timestamp"
+								model_used as "Model Used"
+								confidence_level as "Confidence Level"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Borrower Id"
+		     				related field = borrower_id
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report loan_eligibility_predic_by_eligibility_status
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								model_used as "Model Used"
+								prediction_id as "Prediction Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								prediction_id as "Prediction Id"
+								borrower_id as "Borrower Id"
+								loan_amount as "Loan Amount"
+								eligibility_status as "Eligibility Status"
+								predicted_approval_rate as "Predicted Approval Rate"
+								risk_adjusted_interest_rate as "Risk Adjusted Interest Rate"
+								prediction_timestamp as "Prediction Timestamp"
+								model_used as "Model Used"
+								confidence_level as "Confidence Level"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report borrower_profile_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report borrower_profile_by_employment_status
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								full_name as "Full Name"
+								borrower_id as "Borrower Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								borrower_id as "Borrower Id"
+								full_name as "Full Name"
+								date_of_birth as "Date Of Birth"
+								gender as "Gender"
+								contact_number as "Contact Number"
+								email as "Email"
+								residential_address as "Residential Address"
+								employment_status as "Employment Status"
+								monthly_income as "Monthly Income"
+								digital_footprint_score as "Digital Footprint Score"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report credit_scoring_model_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								model_id as "Model Id"
+								model_name as "Model Name"
+								model_type as "Model Type"
+								training_data_source as "Training Data Source"
+								performance_metric as "Performance Metric"
+								accuracy_score as "Accuracy Score"
+								last_trained as "Last Trained"
+								version as "Version"
+								status as "Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								model_id as "Model Id"
+								model_name as "Model Name"
+								model_type as "Model Type"
+								training_data_source as "Training Data Source"
+								performance_metric as "Performance Metric"
+								accuracy_score as "Accuracy Score"
+								last_trained as "Last Trained"
+								version as "Version"
+								status as "Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report credit_scoring_model_by_performance_metric
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								model_name as "Model Name"
+								training_data_source as "Training Data Source"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								model_id as "Model Id"
+								model_name as "Model Name"
+								model_type as "Model Type"
+								training_data_source as "Training Data Source"
+								performance_metric as "Performance Metric"
+								accuracy_score as "Accuracy Score"
+								last_trained as "Last Trained"
+								version as "Version"
+								status as "Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report alternative_data_source_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								source_id as "Source Id"
+								source_name as "Source Name"
+								data_type as "Data Type"
+								frequency as "Frequency"
+								data_coverage as "Data Coverage"
+								data_quality_score as "Data Quality Score"
+								last_updated as "Last Updated"
+								source_url as "Source URL"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								source_id as "Source Id"
+								source_name as "Source Name"
+								data_type as "Data Type"
+								frequency as "Frequency"
+								data_coverage as "Data Coverage"
+								data_quality_score as "Data Quality Score"
+								last_updated as "Last Updated"
+								source_url as "Source URL"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report alternative_data_source_by_data_type
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								source_name as "Source Name"
+								source_id as "Source Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								source_id as "Source Id"
+								source_name as "Source Name"
+								data_type as "Data Type"
+								frequency as "Frequency"
+								data_coverage as "Data Coverage"
+								data_quality_score as "Data Quality Score"
+								last_updated as "Last Updated"
+								source_url as "Source URL"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Section_1
+				{
+					displayname = "Dashboard"
+					icon = "ui-1-dashboard-half"
+					page DashBoard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Section_2
+				{
+					displayname = "Borrower Alternative Data"
+					icon = "ui-1-database"
+					form  borrower_alternative_data
+					{
+						icon = "ui-1-bold-add"
+					}
+					report borrower_alternative_data_Report
+					{
+						icon = "ui-1-database"
+					}
+					report borrower_alternative_data_by_data_category
+					{
+						icon = "business-pin"
+					}
+				}
+				section Section_3
+				{
+					displayname = "Model Prediction Logs"
+					icon = "ui-1-database"
+					form  model_prediction_log
+					{
+						icon = "ui-1-bold-add"
+					}
+					report model_prediction_log_Report
+					{
+						icon = "travel-world"
+					}
+					report model_prediction_log_by_status
+					{
+						icon = "design-2-selection"
+					}
+				}
+				section Section_4
+				{
+					displayname = "Dynamic Credit Limits"
+					icon = "business-cheque"
+					form  dynamic_credit_limit
+					{
+						icon = "ui-1-bold-add"
+					}
+					report dynamic_credit_limit_Report
+					{
+						icon = "shopping-tag-sale"
+					}
+					report dynamic_credit_limit_by_limit_adjustment_reas
+					{
+						icon = "business-coins"
+					}
+				}
+				section Section_5
+				{
+					displayname = "Risk Profiles"
+					icon = "sport-user-balance"
+					form  credit_risk_profile
+					{
+						icon = "ui-1-bold-add"
+					}
+					report credit_risk_profile_Report
+					{
+						icon = "sport-user-balance"
+					}
+					report credit_risk_profile_by_risk_category
+					{
+						icon = "sport-user-balance"
+					}
+				}
+				section Section_6
+				{
+					displayname = "Loan Eligibility Predictions"
+					icon = "business-handout"
+					form  loan_eligibility_prediction
+					{
+						icon = "ui-1-bold-add"
+					}
+					report loan_eligibility_prediction_Report
+					{
+						icon = "shopping-cash-register"
+					}
+					report loan_eligibility_predic_by_eligibility_status
+					{
+						icon = "health-heartbeat-16"
+					}
+				}
+				section Section_7
+				{
+					displayname = "Borrower Profiles"
+					icon = "ui-1-database"
+					form  borrower_profile
+					{
+						icon = "ui-1-bold-add"
+					}
+					report borrower_profile_Report
+					{
+						icon = "travel-world"
+					}
+					report borrower_profile_by_employment_status
+					{
+						icon = "health-heartbeat-16"
+					}
+				}
+				section Section_8
+				{
+					displayname = "Credit Scoring Models"
+					icon = "shopping-pos"
+					form  credit_scoring_model
+					{
+						icon = "ui-1-bold-add"
+					}
+					report credit_scoring_model_Report
+					{
+						icon = "travel-world"
+					}
+					report credit_scoring_model_by_performance_metric
+					{
+						icon = "business-cheque"
+					}
+				}
+				section Section_9
+				{
+					displayname = "Alternative Data Source"
+					icon = "ui-1-database"
+					form  alternative_data_source
+					{
+						icon = "ui-1-bold-add"
+					}
+					report alternative_data_source_Report
+					{
+						icon = "ui-1-database"
+					}
+					report alternative_data_source_by_data_type
+					{
+						icon = "business-pin"
+					}
+				}
+				section ZC_App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section ZC_Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = solid
+					show = {space,section,component}
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "poppins"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form alternative_data_source
+			{
+				label placement = auto
+			}
+			form borrower_alternative_data
+			{
+				label placement = auto
+			}
+			form borrower_profile
+			{
+				label placement = auto
+			}
+			form credit_scoring_model
+			{
+				label placement = auto
+			}
+			form dynamic_credit_limit
+			{
+				label placement = auto
+			}
+			form loan_eligibility_prediction
+			{
+				label placement = auto
+			}
+			form model_prediction_log
+			{
+				label placement = auto
+			}
+			form credit_risk_profile
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form alternative_data_source
+			{
+				label placement = auto
+			}
+			form borrower_alternative_data
+			{
+				label placement = auto
+			}
+			form borrower_profile
+			{
+				label placement = auto
+			}
+			form credit_scoring_model
+			{
+				label placement = auto
+			}
+			form dynamic_credit_limit
+			{
+				label placement = auto
+			}
+			form loan_eligibility_prediction
+			{
+				label placement = auto
+			}
+			form model_prediction_log
+			{
+				label placement = auto
+			}
+			form credit_risk_profile
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
